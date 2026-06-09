@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body class="weather-clear">
+
+  <div class="rain-overlay" id="rainOverlay"></div>
+
+  <div class="app">
+    <header class="app-header">
+      <h1 class="app-title">🌤 SkyCast</h1>
+      <button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme">☀️</button>
+    </header>
+
+    <div class="search-wrap">
+      <div class="search-row">
+        <input
+          type="text"
+          class="search-input"
+          id="cityInput"
+          placeholder="Search city… e.g. Lahore"
+          autocomplete="off"
+        />
+        <button class="search-btn" id="searchBtn" title="Search">🔍</button>
+        <button class="loc-btn" id="locBtn">📍 My Location</button>
+      </div>
+      <div class="error-msg" id="errorMsg">❌ City not found. Please check the name and try again.</div>
+    </div>
+
+    <div class="unit-toggle">
+      <button class="unit-btn active" id="celsiusBtn" onclick="setUnit('C')">°C</button>
+      <button class="unit-btn" id="fahrenheitBtn" onclick="setUnit('F')">°F</button>
+    </div>
+
+    <div class="loading" id="loadingEl">
+      <div class="spinner"></div>
+      Fetching weather data…
+    </div>
+
+    <div class="welcome" id="welcomeEl">
+      <div class="welcome-icon">🌍</div>
+      <h2>Check the Weather</h2>
+      <p>Search for any city or use your location to see current conditions and 5-day forecast.</p>
+    </div>
+
+    <div class="weather-content" id="weatherContent">
+
+      <div class="main-card" id="mainCard">
+        <div class="city-name" id="cityName">—</div>
+        <div class="city-date" id="cityDate">—</div>
+        <div class="weather-hero">
+          <div>
+            <div class="temp-big" id="tempBig">—<span class="temp-unit" id="tempUnit">°C</span></div>
+            <div class="condition-text" id="conditionText">—</div>
+            <div class="feels-like" id="feelsLike">—</div>
+          </div>
+          <div class="weather-icon-big" id="weatherIconBig">🌤</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-icon">💧</div>
+            <div class="stat-val" id="humidity">—</div>
+            <div class="stat-lbl">Humidity</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">💨</div>
+            <div class="stat-val" id="windSpeed">—</div>
+            <div class="stat-lbl">Wind</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">👁</div>
+            <div class="stat-val" id="visibility">—</div>
+            <div class="stat-lbl">Visibility</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-card">
+          <div class="detail-icon">🌅</div>
+          <div class="detail-val" id="sunrise">—</div>
+          <div class="detail-lbl">Sunrise</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🌇</div>
+          <div class="detail-val" id="sunset">—</div>
+          <div class="detail-lbl">Sunset</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🌡</div>
+          <div class="detail-val" id="pressure">—</div>
+          <div class="detail-lbl">Pressure</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">☁️</div>
+          <div class="detail-val" id="cloudCover">—</div>
+          <div class="detail-lbl">Cloud Cover</div>
+        </div>
+      </div>
+
+      <div class="forecast-card">
+        <div class="section-title">Next Forecast</div>
+        <div class="forecast-list" id="forecastList"></div>
+      </div>
+
+      <div class="fav-card">
+        <div class="fav-header">
+          <div class="section-title" style="margin-bottom:0">❤️ Favorites</div>
+          <button class="add-fav-btn" id="addFavBtn">+ Save City</button>
+        </div>
+        <div class="fav-chips" id="favChips">
+          <span class="empty-fav">No saved cities yet</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
